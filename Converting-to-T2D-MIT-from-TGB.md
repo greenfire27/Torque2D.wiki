@@ -19,3 +19,4 @@ no*  more t2d prefix
 behaviors work more or less as before, with the addition of behavior connections plus ScriptObjects and Scenes can now have behaviors attached to them
 5. GUI objects are pretty much the same, all the new examples use TAML to build GUIs though
 6. The y-axis has flipped. Every y value will need to be inverted.
+7. Mounting is gone. Instead use joints or composite sprites.
