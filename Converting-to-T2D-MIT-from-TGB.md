@@ -6,17 +6,20 @@ Some stuff off the top of my head:
 
 2. All assets would need to be converted to use new asset system
 Changing datablocks to TAML
-* Keep in mind not all static fields are the same
-* Particle effects would have to be completely remade from scratch
-* Only WAV audio files are currently supported
-3. Every single SceneObject class is different now
-no*  more t2d prefix
-* static and animated sprites combined into Sprite class
-* no vector text object, it's bitmap based in MIT
-* major changes in the physics system - affects collision shapes, mounting, world limits, link points, etc
-* no tile maps or tile layers - have to use the CompositeSprite system instead, A* is also gone
-4. TorqueScript will look and feel familiar, but you will have to learn what methods apply to each object
+3. Keep in mind not all static fields are the same
+4. Particle effects would have to be completely remade from scratch
+5. Only WAV audio files are currently supported
+6. Every single SceneObject class is different now
+7. no more t2d prefix
+8. static and animated sprites combined into Sprite class
+9. no vector text object, it's bitmap based in MIT
+10. major changes in the physics system - affects collision shapes, mounting, world limits, link points, etc
+11 no tile maps or tile layers - have to use the CompositeSprite system instead, A* is also gone
+12. TorqueScript will look and feel familiar, but you will have to learn what methods apply to each object
 behaviors work more or less as before, with the addition of behavior connections plus ScriptObjects and Scenes can now have behaviors attached to them
-5. GUI objects are pretty much the same, all the new examples use TAML to build GUIs though
-6. The y-axis has flipped. Every y value will need to be inverted.
-7. Mounting is gone. Instead use joints or composite sprites.
+13. GUI objects are pretty much the same, all the new examples use TAML to build GUIs though
+14. The y-axis has flipped. Every y value will need to be inverted.
+15. Mounting is gone. Instead use joints or composite sprites.
+16. Superclass now for some strange reason needs to be assigned before the actual class
+17. Layer is now SceneLayer
+18. Scenegraph is now Scene
