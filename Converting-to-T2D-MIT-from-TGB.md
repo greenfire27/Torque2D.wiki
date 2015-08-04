@@ -23,3 +23,4 @@ behaviors work more or less as before, with the addition of behavior connections
 16. Superclass now for some strange reason needs to be assigned before the actual class
 17. Layer is now SceneLayer
 18. Scenegraph is now Scene
+19. getPositionX() and getPositionY() are missing, but the matching setter functions are still available.  I created script functions to replace them.
