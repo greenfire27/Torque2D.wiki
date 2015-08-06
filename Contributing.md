@@ -39,6 +39,7 @@ To submit your changes back to the GarageGames/Torque2D *development* branch, us
 
 ### Creating a new branch for a pull request
 Sometimes you've made some changes that you want to keep private and others that you want to share with everyone else.  In this case you'll need to create a new branch that you can then make a pull request from.  Here's the steps you'll need (using GarageGames as the upstream).
+
 1. Checkout your development branch `git checkout development`
 2. Get the lastest from the GG repository `git pull GarageGames development`
 3. Create a new branch that is a duplicate of GG development branch `git checkout -b YOUR_NEW_BRANCH GarageGames/development`
