@@ -36,3 +36,13 @@ To start using the *development* branch you will need to create your own fork of
 To pull changes from the GarageGames/Torque2D *development* branch into your developer fork: `git pull upstream development`
 
 To submit your changes back to the GarageGames/Torque2D *development* branch, use the **Pull Request** page from GitHub to make a request from your fork into the *development* branch.
+
+### Creating a new branch for a pull request
+Sometimes you've made some changes that you want to keep private and others that you want to share with everyone else.  In this case you'll need to create a new branch that you can then make a pull request from.  Here's the steps you'll need (using GarageGames as the upstream).
+1. Checkout your development branch `git checkout development`
+2. Get the lastest from the GG repository `git pull GarageGames development`
+3. Create a new branch that is a duplicate of GG development branch `git checkout -b YOUR_NEW_BRANCH GarageGames/development`
+4. Cherry pick the commit that you want to create the pull request for `git cherry-pick SHA_OR_NAME_OF_COMMIT`
+5. Push the commit to your remote fork `git push origin YOUR_NEW_BRANCH`
+
+Now use the GitHub website to create the pull request. Done and done.
