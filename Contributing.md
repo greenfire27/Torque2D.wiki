@@ -44,6 +44,6 @@ Sometimes you've made some changes that you want to keep private and others that
 2. Get the lastest from the GG repository `git pull GarageGames development`
 3. Create a new branch that is a duplicate of GG development branch `git checkout -b YOUR_NEW_BRANCH GarageGames/development`
 4. Cherry pick the commit that you want to create the pull request for `git cherry-pick SHA_OR_NAME_OF_COMMIT`
-5. Push the commit to your remote fork `git push origin YOUR_NEW_BRANCH`
+5. Push the commit to your remote fork `git push origin YOUR_NEW_BRANCH:YOUR_NEW_BRANCH`
 
 Now use the GitHub website to create the pull request. Done and done.
