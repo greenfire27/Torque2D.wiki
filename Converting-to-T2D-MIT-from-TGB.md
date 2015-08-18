@@ -23,5 +23,6 @@ behaviors work more or less as before, with the addition of behavior connections
 16. Superclass now for some strange reason needs to be assigned before the actual class
 17. Layer is now SceneLayer
 18. Scenegraph is now Scene
-19. getPositionX() and getPositionY() are missing, but the matching setter functions are still available.  I created script functions to replace them.
+19. getPositionX() and getPositionY() are missing, but the matching setter functions are still available.  I created script functions to replace them then later added them back into the engine.
 20. setFrame() is now setImageFrame() and getFrame() is now getImageFrame()
+1. Math functions now deal entirely with Degrees instead of Radians. The quadrants have also moved around and tangent functions now take the x value first instead of the y.
