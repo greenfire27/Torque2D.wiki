@@ -26,3 +26,4 @@ behaviors work more or less as before, with the addition of behavior connections
 19. getPositionX() and getPositionY() are missing, but the matching setter functions are still available.  I created script functions to replace them then later added them back into the engine.
 20. setFrame() is now setImageFrame() and getFrame() is now getImageFrame()
 1. Math functions now deal entirely with Degrees instead of Radians. Tangent functions now take the x value first instead of the y. The quadrants have also moved around because of the y-axis flip.  (1,0) = 0 deg, (0,1) = 90 deg, (-1,0) = 180 deg, and (0,-1) = 270 deg
+1. SetTimerOn() has changed to startTimer() and can now take a callback function name instead of automatically calling onTimer().  To stop the timer you now call stopTimer() instead of setTimerOff(). Schedules also are not accurate at numbers smaller than 32 since they have to wait for the simulation to tick.
