@@ -265,13 +265,29 @@ Copies one scene object from another scene object. The object being copied needs
 
 ### rotateTo (angle, speed, [autoStop], [warpToTarget])
 
+### fadeTo (targetColor red/green/blue/alpha, rate)
+
+Sets the rate at which the color values will change per second until they reach the target color.
+
+### fadeToTime (targetColor red/green/blue/alpha, time)
+
+Sets the amount of time in milliseconds that each color value will take to reach the target color.
+
 ### cancelMoveTo ([autoStop])
 
 ### cancelRotateTo ([autoStop])
 
+### cancelFadeTo ()
+
+Stops an object from fading any further to reach the target color.
+
 ### isMoveToComplete ()
 
 ### isRotateToComplete ()
+
+### isFadeToComplete ()
+
+Returns true if an object is not fading and false if it currently is fading.
 
 ### setDebugOn (enum)
 
