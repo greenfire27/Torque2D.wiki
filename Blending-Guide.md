@@ -169,3 +169,13 @@ Disabled AlphaTest: ![Blending4](http://t2dtutorials.com/img/blend4.png) AlphaTe
 Throughout the engine's scripts, whenever a color is needed, you will usually find a human-readable name for the color such as CornflowerBlue instead of the expected RGBA nomenclature.
 
 You can find the list of stock color names (and add to it!) in the following file: [color.cc](https://github.com/GarageGames/Torque2D/blob/master/engine/source/graphics/color.cc)
+
+# Fading
+
+Objects can change color over time using the functions fadeTo() and fadeToTime(). When the blendColor of the object reaches the targetColor, onFadeToComplete() is called for the object.  This allows you to create cool effects like causing an object to blink red when its life is low or fading out a wall when the player walks behind it. If an object is in the middle of fading to another color and you set the blending color, the object will continue to fade toward the target color.  If you want to stop the fade, use cancelFadeTo(). If you want to check to see if an object is in the middle of fading you can use isFadeToComplete() which will return false if it's still fading.
+
+FadeTo() takes a color with four values separated by spaces as its first argument.  This is the target color that you want your object to arrive at.  The second parameter is the rate of change per second. So if the current color is "1 1 1 0" and the target color is "1 1 1 1" then a rate of 0.5 would take 2 seconds to complete.
+
+FadeToTime() is similar. It takes a target color as the first parameter.  Its second parameter is the amount of time in milliseconds that you want the fade to take. So in the example above you could pass in 2000 and the fade would take 2 seconds again.  There is actually a subtle difference here.  Each of the four values will change at a different rate so that they all arrive at the target at the same time.  On the other hand, FadeTo() will cause each of the four values to change at the same rate regardless of how much they need to change.  So changing "0.8 0.7 0.6 0.5" to "1 1 1 1" at a rate of 0.1 would cause the red value to reach 1 in 2 seconds, the green value in 3 seconds, the blue value in 4 seconds and the alpha value in 5 seconds. In contrast, using FadeToTime() would cause all values to reach 1 at the same time.
+
+Fading is not persisted in taml. If the object is in the middle of fading when you save it, fading will not be active when you reload it.
