@@ -32,6 +32,7 @@ Remember that the amount of callbacks available to an object depends on its inhe
 * onSleep
 * onMoveToComplete
 * onRotateToComplete
+* onFadeToComplete
 
 **Trigger**
 * onEnter
