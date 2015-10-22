@@ -2,7 +2,7 @@
 
 Taking a TGB game and porting it to T2D isn't a trivial task. You should probably start by trying to build a simple game in the new engine just to get a feel for how everything works. Even if you're not planning on converting a game from the old engine, this guide will be helpful in learning the new features of the engine. We will try to keep this information updated, but it is more likely to become outdated than the rest of the wiki. If you find something that has changed please let us know and we will update this guide.
 
-#Physics#
+##Physics#
 
 The first change is that the old physics engine has been removed and has been replaced with Box2d, an open source 2D physics engine. Inside the game engine this means that every SceneObject has a box2d body attached to it.  This body is processed every tick and actually contains the object's position, velocity, and size.  Box2d is also now used for collisions with new collision shapes. If you're game makes heavy use of physics or collisions you'll want to learn how they work, which you can do in the appropriate sections of the wiki.
 
@@ -10,7 +10,7 @@ The first change is that the old physics engine has been removed and has been re
 
 Mounting is gone. This was a feature that everyone used heavily. There are several alternatives. You could use a Joint to connect the two objects. For a completely ridgid connection you can create a composite sprite. Finally, for objects that don't move much you could write your own script-based mount function that moves both objects together. Mounting was hard on the engine and will probably not be returning.
 
-#The Module System#
+##The Module System#
 
 The engine now uses a great module system. It's possible to create one module and then basically ignore the system, but it's better to try to break your game into pieces and harness the system. This will allow you to make use of the asset system as well.
 
@@ -18,7 +18,7 @@ The engine now uses a great module system. It's possible to create one module an
 
 Assets are now loaded by modules automatically. This is done by creating taml files for every asset. This replaces the old method of creating datablocks. Again, the asset system can be used separately from the module system but it is much easier to use the system as it was intended.
 
-#Particle Effects#
+##Particle Effects#
 Particle effects now use a new file format, but the functionality has mostly stayed the same. There is a converter which can be found [here.](http://www.garagegames.com/community/blogs/view/23000)
 
 #The List#
