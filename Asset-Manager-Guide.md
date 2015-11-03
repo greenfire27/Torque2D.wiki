@@ -80,9 +80,9 @@ To make the point concrete: **an asset definition file is simply an instance of 
 
 # Declared Assets
 
-So with the basics out of the way, it's important to understand how assets become known to the asset system.  As was described above, when a module is loaded, the asset system receives an event about the module being loaded at which point it then "scans" for assets but how does it do this?  For performance reasons it was decided that recursively iterating each and every folder within a module for asset definition files was potentially too expensive.  Also, it offers little control for the developer who wishes to only scan specific folders for specific files.
+So with the basics out of the way, it's important to understand how assets become known to the asset system.  As described above, when a module is loaded, the asset system receives an event about the module being loaded at which point it then "scans" for assets.  But how does it do this?  For performance reasons it was decided that recursively iterating each and every folder within a module for asset definition files was potentially too expensive.  Also, it offers little control for the developer who wishes to only scan specific folders for specific files.
 
-To this end, the asset system allows you to configure which folders to scan, whether to scan them recursively and what file-extensions to look for.  Rather than using a separately file to define these, the asset system simply looks at the module-definition file for your module.  Let's say your module definition file looks like this:
+To this end, the asset system allows you to configure which folders to scan, whether to scan them recursively and what file-extensions to look for.  Rather than using a separate file to define these, the asset system simply looks at the module-definition file for your module.  Let's say your module definition file looks like this:
 
 ```xml
 <ModuleDefinition
@@ -124,7 +124,7 @@ As you can see, a child object of the type "DeclaredAssets" has been added.  Thi
 
 In the example, the sub-folder relative to the location of the module definition file is searched for any files ending in "asset.taml".  All sub-paths are also searched.
 
-This configuration allows you place all your assets anywhere in the "assets" sub-folder but you can organize this however you like.  To aid you in this, you can add an unlimited quantity of "DeclaredAsset" objects onto the module definition like this:
+This configuration allows you place all your assets anywhere in the "assets" sub-folder but you can organize this however you like.  To aid in this, you can add an unlimited quantity of "DeclaredAsset" objects onto the module definition like this:
 
 ```xml
 <ModuleDefinition
@@ -147,15 +147,15 @@ This configuration allows you place all your assets anywhere in the "assets" sub
             Recurse="true"/>
 </ModuleDefinition>
 ```
-Whilst this offers flexibility, it's far easier to have a root folder containing all your assets (for this module) and just create sub-folders however you like.  As will be discussed later, the asset system provides ways to group assets logically using the asset meta-data but its common to physically separate assets by type i.e. "Images", "Animations", "Particles", "Audio" etc by simply placing these as sub-folders of the main folder to be searched as specified above.
+While this offers flexibility, it's far easier to have a root folder containing all your assets (for this module) and just create sub-folders however you like.  As will be discussed later, the asset system provides ways to group assets logically using the asset meta-data but its common to physically separate assets by type i.e. "Images", "Animations", "Particles", "Audio" etc by simply placing these as sub-folders of the main folder to be searched as specified above.
 
 ### Asset States
 
 So before we get into some real asset usage, one final and important point that needs to be covered is asset states.
 
-You might be forgiven for forgetting that simply because you have an asset defined on disk that the engine automatically knows about it.  As you've seen above, you need to ensure that at some point the asset system discovers this asset by scanning a folder that its in.  If you don't do this then the engine won't know about it at all.
+Remember, just because you have an asset defined on disk, doesn't mean the engine automatically knows about it.  As you've seen above, you need to ensure that at some point the asset system discovers this asset by scanning a folder that its in.  If you don't do this then the engine won't know about it at all.
 
-Whilst this is obvious to some, it's important to clarify the three possible states of any asset.  These are:
+While this is obvious to some, it's important to clarify the three possible states of any asset.  These are:
 
 * Unknown
 * Unloaded (Unreferenced)
@@ -380,7 +380,7 @@ Nearly all the time, this is done under-the-hood and it is highly discouraged ex
 * acquireAsset() - Get the asset instance of the specified asset-Id.  May result in the asset being loaded if it's not already else you'll just get the loaded asset instance.
 * releaseAsset() - Release the asset instance of the specified asset-Id.  May result in the asset being unloaded if it has no other references and is allow via its auto-unload setting.
 
-These methods, in TorqueScript, give you direct access to the asset instance which is only required if you wish to perform work directly on the asset itself, something which editors obviously do.  Beyond that, you do not need to perform these actions explicitly.  Also, when you acquire an asset, you must release it when you are finished with it otherwise the asset will continue to be referenced resulting in the asset staying in memory.  More importantly, never release an asset unless you are sure you've acquired it yourself.  Whilst this won't cause a crash, it could cause the asset to be unloaded and any other exist users of the asset will automatically have their asset unassigned.
+These methods, in TorqueScript, give you direct access to the asset instance which is only required if you wish to perform work directly on the asset itself, something which editors obviously do.  Beyond that, you do not need to perform these actions explicitly.  Also, when you acquire an asset, you must release it when you are finished with it otherwise the asset will continue to be referenced resulting in the asset staying in memory.  More importantly, never release an asset unless you are sure you've acquired it yourself.  While this won't cause a crash, it could cause the asset to be unloaded and any other exist users of the asset will automatically have their asset unassigned.
 
 # Asset Administration
 
