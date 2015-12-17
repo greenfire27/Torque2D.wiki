@@ -25,19 +25,19 @@ Finally, you can determine if an audio file is playing.
 
     alxIsPlaying(%music);
 
-This will return 1 or true if the audio is playing and 0 or false if the audio is not playing.
+This will return 1 if the audio is playing and 0 if the audio is not playing.
 
 # Channels
-Understanding how channels work is a major part of using audio.  If you’ve done much with audio with is probably worth skipping, but if you’re completely new at working with audio then there are some basic things here that you’ll want to understand.
+Understanding how channels work is a major part of using audio.  If you’ve done much with audio this is probably worth skipping, but if you’re completely new at working with audio then there are some basic things here that you’ll want to understand.
 
-First, channels control volume.  There are 32 channels total (0 – 31) and each has its own volume.  Creating as audio asset with a channel and a volume will set the volume on that channel.  This will affect the volume of all audio files that play on that channel.  So if two audio assets have the same channel and competing volumes then one of the assets will win out and both assets will play at the same volume.
+First, channels control volume.  There are 32 channels in total (0 – 31) and each has its own volume.  Creating as audio asset with a channel and a volume will set the volume on that channel.  This will affect the volume of all audio files that play on that channel.  So if two audio assets have the same channel and competing volumes then one of the assets will win out and both assets will play at the same volume.
 
 Next, you can change the volume of a channel directly, which might prove to be less confusing and avoid problems.  You can get or set the volume of a channel like so.
 
     alxSetChannelVolume(0, 0.7);
     %volume = alxGetChannelVolume(1);
 
-A simple and common set up would be to use one channel for music and another for sound effects.  Your game can then allow the player to control these two volumes separately.
+A simple and common setup would be to use one channel for music and another for sound effects.  Your game can then allow the player to control these two volumes separately.
 
 # Sound API
 The following is a list of the most useful audio functions with descriptions.
