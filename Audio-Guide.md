@@ -3,7 +3,9 @@ In Torque2D audio is handled by OpenAL.  To use an audio file you have to first 
 
 # Basic Usage
 Once you’ve created an Audio Asset, playing the asset takes a single function call.
+
     %music = alxPlay(“MyMod:ActionMusic”);
+
 This example would start the audio asset called ActionMusic which was loaded in MyMod.  The return value is a handle that we can use to call additional functions that will have an impact on the audio.  If the handle is 0 then something went wrong.
 
 We can stop the audio file by using the handle in the stop function.
