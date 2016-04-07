@@ -82,3 +82,6 @@ In Eclipse expand the JNI folder and open Application.mk. Here you can change th
  * onAndroidWillTerminate - called before the general "onExit" callback and before the game is shutdown
 
  Keep these callbacks in mind when developing your game - the engine does not automatically handle things like pausing any music or other sounds when the app is pushed into the background. You will need to script that functionality yourself.
+
+# Android Studio
+Android Studio is not covered by this guide, but it is supported by T2D.  Someday this guide will cover its use in depth, but for now instructions on using it can be found [[here | http://forums.torque3d.org/viewtopic.php?f=31&t=612&p=5102#p5094]].
